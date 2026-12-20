@@ -52,6 +52,7 @@ export const features = defineFeatures({
       "app/(app)/dashboard/billing",
       "components/marketing/pricing",
       "components/billing",
+      "app/api/stripe-sync",
     ],
     routes: ["/pricing", "/dashboard/billing", "/dashboard/billing/invoices"],
   },

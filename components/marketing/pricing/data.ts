@@ -20,70 +20,51 @@ export type Plan = {
   highlighted?: boolean
 }
 
-export const contactHref = "mailto:sales@example.com"
+export const contactHref = "mailto:ascendai.agencyusa@gmail.com"
 
 export const plans: Plan[] = [
   {
     key: "free",
     name: "Free",
-    description: "For side projects and trying things out.",
+    description: "See what you can afford, typed in by hand.",
     featuresTitle: "What's included:",
     features: [
-      "1 project",
-      "1 team member",
-      "1,000 API requests/mo",
-      "7-day activity history",
-      "Community support",
+      "Manual cash-flow tracking",
+      "3 purchase simulations in your queue",
+      "90-day cash projection chart",
+      "Green, yellow and red buy verdicts",
     ],
     cta: { label: "Start for free" },
   },
   {
     key: "pro",
     name: "Pro",
-    description: "For makers with paying customers.",
+    description: "Your numbers fill themselves in.",
     featuresTitle: "Everything in Free, plus:",
     features: [
-      "10 projects",
-      "5 team members",
-      "50,000 API requests/mo",
-      "1-year activity history",
-      "Custom domain",
-      "Email support",
+      "Live read-only Stripe sync",
+      "1-click bank CSV statement parser",
+      "Automatic tax and safety buffer rules",
+      "Unlimited wishlist with purchase alerts",
     ],
-    cta: { label: "Get started with Pro" },
+    cta: { label: "Get SafeSpend Pro" },
     highlighted: true,
   },
-  {
-    key: "business",
-    name: "Business",
-    description: "For teams that need more control.",
-    featuresTitle: "Everything in Pro, plus:",
-    features: [
-      "Unlimited projects",
-      "20 team members",
-      "500,000 API requests/mo",
-      "3-year activity history",
-      "Roles and permissions",
-      "Webhooks",
-      "Priority support",
-    ],
-    cta: { label: "Get started with Business" },
-  },
+  // Business stays defined in modules/billing/plans.ts but is hidden here
+  // until it has a Stripe price.
 ]
 
 export const enterprise = {
-  name: "Enterprise",
+  name: "Accountants and bookkeepers",
   description:
-    "Custom limits, security reviews and a contract that fits how your company buys software. Talk to us and we'll put a plan together.",
+    "Manage SafeSpend for several clients and give each one a clear yes or no before they spend. Talk to us about a plan for your practice.",
   features: [
-    "Custom usage limits",
-    "Volume discounts",
-    "SSO / SAML",
-    "Audit logs",
-    "Custom contract and SLA",
-    "Dedicated success manager",
+    "Multiple client workspaces",
+    "Shared tax and buffer presets",
+    "Volume pricing",
+    "Onboarding for your team",
   ],
-  cta: { label: "Contact sales", href: contactHref },
+  cta: { label: "Contact us", href: contactHref },
 }
 
 // Comparison table. `true` shows a check, `false` a dash, a string as is.
@@ -96,92 +77,43 @@ export const comparison: {
   rows: { label: string; values: Record<ComparisonColumn, ComparisonValue> }[]
 }[] = [
   {
-    category: "Usage",
+    category: "Planning",
     rows: [
       {
-        label: "Projects",
-        values: {
-          free: "1",
-          pro: "10",
-          business: "Unlimited",
-          enterprise: "Unlimited",
-        },
+        label: "Saved purchase simulations",
+        values: { free: "3", pro: "Unlimited", business: "Unlimited", enterprise: "Unlimited" },
       },
       {
-        label: "Team members",
-        values: { free: "1", pro: "5", business: "20", enterprise: "Custom" },
+        label: "90-day cash projection",
+        values: { free: true, pro: true, business: true, enterprise: true },
       },
       {
-        label: "API requests",
-        values: {
-          free: "1K/mo",
-          pro: "50K/mo",
-          business: "500K/mo",
-          enterprise: "Custom",
-        },
+        label: "Buy verdicts with safe dates",
+        values: { free: true, pro: true, business: true, enterprise: true },
       },
       {
-        label: "Activity history",
-        values: {
-          free: "7 days",
-          pro: "1 year",
-          business: "3 years",
-          enterprise: "Unlimited",
-        },
+        label: "Purchase alerts",
+        values: { free: false, pro: true, business: true, enterprise: true },
       },
     ],
   },
   {
-    category: "Features",
+    category: "Automation",
     rows: [
       {
-        label: "Dashboard and analytics",
-        values: { free: true, pro: true, business: true, enterprise: true },
-      },
-      {
-        label: "API access",
-        values: { free: true, pro: true, business: true, enterprise: true },
-      },
-      {
-        label: "Custom domain",
+        label: "Live read-only Stripe sync",
         values: { free: false, pro: true, business: true, enterprise: true },
       },
       {
-        label: "Remove branding",
+        label: "Bank CSV statement parser",
         values: { free: false, pro: true, business: true, enterprise: true },
       },
       {
-        label: "Webhooks",
-        values: { free: false, pro: false, business: true, enterprise: true },
+        label: "Automatic tax and buffer rules",
+        values: { free: false, pro: true, business: true, enterprise: true },
       },
       {
-        label: "Roles and permissions",
-        values: { free: false, pro: false, business: true, enterprise: true },
-      },
-    ],
-  },
-  {
-    category: "Security and support",
-    rows: [
-      {
-        label: "SSO / SAML",
-        values: { free: false, pro: false, business: false, enterprise: true },
-      },
-      {
-        label: "Audit logs",
-        values: { free: false, pro: false, business: false, enterprise: true },
-      },
-      {
-        label: "Support",
-        values: {
-          free: "Community",
-          pro: "Email",
-          business: "Priority",
-          enterprise: "Dedicated",
-        },
-      },
-      {
-        label: "Custom SLA",
+        label: "Multiple client workspaces",
         values: { free: false, pro: false, business: false, enterprise: true },
       },
     ],
@@ -190,39 +122,29 @@ export const comparison: {
 
 export const faqs: { question: string; answer: string }[] = [
   {
-    question: "Which plan should I pick?",
+    question: "Is my bank statement uploaded anywhere?",
     answer:
-      "Start on Free while you explore. Move to Pro once you ship to paying customers, and to Business when your team needs roles, webhooks or higher limits. Enterprise is for companies that need custom terms.",
+      "No. The CSV parser runs entirely in your browser. Your statement never leaves your device.",
   },
   {
-    question: "Is there a free trial for paid plans?",
+    question: "What can SafeSpend do with my Stripe key?",
     answer:
-      "The Free plan has no time limit, so you can use it for as long as you like before upgrading. When you do upgrade, you get every paid feature right away.",
+      "Only read. You create a restricted key with Read access to Balance, SafeSpend uses it once to get your available balance and last 30 days of revenue, and never stores it.",
   },
   {
-    question: "How does yearly billing work?",
+    question: "Is this financial advice?",
     answer:
-      "Pay for the year upfront and save compared to monthly billing. You can switch between monthly and yearly billing at any time from your billing settings.",
+      "No. SafeSpend is a planning tool that runs math on the numbers you give it. For tax or investment decisions, talk to an accountant or financial advisor.",
   },
   {
-    question: "What happens when I reach a limit?",
+    question: "Can I cancel anytime?",
     answer:
-      "Nothing breaks. You'll get a notice in the dashboard and by email, and new usage pauses until the next billing period or until you upgrade.",
-  },
-  {
-    question: "Can I change or cancel my plan later?",
-    answer:
-      "Yes. Upgrades apply immediately with a prorated charge. Downgrades and cancellations take effect at the end of the current billing period.",
+      "Yes. Cancel from your billing settings and Pro stays active until the end of the period you paid for.",
   },
   {
     question: "Do you offer refunds?",
     answer:
-      "If the product isn't right for you, contact us within 14 days of a payment and we'll refund it in full.",
-  },
-  {
-    question: "Which payment methods do you accept?",
-    answer:
-      "All major credit and debit cards, plus local payment methods supported by Stripe in your country. Invoices are available for yearly plans.",
+      "If SafeSpend isn't right for you, contact us within 14 days of a payment and we'll refund it in full.",
   },
   {
     question: "I have another question. How do I reach you?",

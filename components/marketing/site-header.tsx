@@ -78,8 +78,6 @@ export async function SiteHeader() {
           {!session && (
             <Link
               href={siteConfig.links.pro}
-              target="_blank"
-              rel="noreferrer"
               className={cn(linkClassName, "group flex items-center gap-1.5")}
             >
               <Sparkles className="size-3.5 text-violet-500 transition-transform group-hover:rotate-12 dark:text-violet-300" />
@@ -95,15 +93,13 @@ export async function SiteHeader() {
             <>
               <Link
                 href={siteConfig.links.pro}
-                target="_blank"
-                rel="noreferrer"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
                   "border-violet-500/40 bg-violet-500/10 px-3 text-violet-700 hover:bg-violet-500/15 hover:text-violet-800 dark:border-violet-400/50 dark:bg-violet-400/15 dark:text-violet-100 dark:hover:bg-violet-400/25 dark:hover:text-white"
                 )}
               >
                 <Sparkles />
-                About Pro
+                Go Pro
               </Link>
               <HeaderUserMenu
                 user={{

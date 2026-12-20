@@ -26,7 +26,6 @@ const columns: FooterColumn[] = [
       { title: "Blog", href: "/blog", feature: "blog" }, // module:blog
       { title: "Changelog", href: "/changelog", feature: "changelog" }, // module:changelog
       { title: "Docs", href: "/docs", feature: "docs" }, // module:docs
-      { title: "GitHub", href: siteConfig.links.github },
     ],
   },
   {

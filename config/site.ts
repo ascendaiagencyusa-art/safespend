@@ -7,21 +7,19 @@ const url =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000")
 
-const github = "https://github.com/mickasmt/next-saas-stripe-starter"
+const github = "https://github.com/ascendaiagencyusa-art/safespend"
 
 export const siteConfig = {
-  name: "SaaS Starter",
+  name: "SafeSpend",
   // Full title of the home page, also used on social cards.
-  title: "SaaS Starter — the modular Next.js SaaS starter",
+  title: "SafeSpend — Your Personal AI Cash-Flow & Purchase Advisor",
   description:
-    "Open-source SaaS starter built with Next.js 16, Better Auth, Drizzle, Neon and Stripe.",
+    "Know what you can afford before you buy it. SafeSpend reads your Stripe balance or bank CSV, sets aside taxes and a safety buffer, and tells you if a purchase is safe today, in a few weeks, or not at all.",
   url,
   links: {
     github,
     pricing: "/pricing",
-    // The Pro page isn't part of this repository; this points at the
-    // README section describing it, keyed to its "## Pro version" heading.
-    pro: `${github}#pro-version`,
+    pro: "/pricing",
     terms: "/terms",
     privacy: "/privacy",
   },

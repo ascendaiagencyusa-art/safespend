@@ -1,31 +1,32 @@
-import { Blocks } from "lucide-react"
-
 import { DemoBanner } from "@/components/admin/demo-banner" // module:admin
-import { EmptyState } from "@/components/dashboard/empty-state"
 import { PageContent, PageHeader } from "@/components/dashboard/page-header"
+import { SafeSpendSimulator } from "@/components/dashboard/safespend-simulator"
 import { getActiveOrganization } from "@/lib/auth/session"
 import { isFeatureEnabled } from "@/lib/features/resolve" // module:admin
 import { buildMetadata } from "@/lib/metadata"
 import { getViewRole, isDemoMode } from "@/modules/admin/preview" // module:admin
+import { getBillingViewer } from "@/modules/billing/viewer" // module:billing
 
 export const metadata = buildMetadata({
-  title: "Overview",
+  title: "SafeSpend",
   noIndex: true,
 })
 
 export default async function DashboardPage() {
-  const { session, organization, member } = await getActiveOrganization()
+  const { session } = await getActiveOrganization()
+
+  let isPro = false
+  // module:billing start
+  const viewer = await getBillingViewer()
+  isPro =
+    viewer.signedIn &&
+    (viewer.adminAccess || viewer.subscription !== null)
+  // module:billing end
 
   // module:admin start
   const showDemoBanner = isDemoMode() && (await isFeatureEnabled("admin"))
   const viewRole = await getViewRole(session)
   // module:admin end
-
-  const stats = [
-    { label: "Organization", value: organization.name },
-    { label: "Members", value: organization.members.length },
-    { label: "Your role", value: member.role },
-  ]
 
   return (
     <PageContent>
@@ -34,27 +35,10 @@ export default async function DashboardPage() {
       {/* module:admin end */}
       <PageHeader
         title={`Welcome back, ${session.user.name.split(" ")[0]}`}
-        description="Here's what's happening in your organization."
+        description="See what you can afford before you buy it."
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        {stats.map((stat) => (
-          <div key={stat.label} className="rounded-lg border bg-card p-5">
-            <p className="text-muted-foreground">{stat.label}</p>
-            <p className="mt-1 truncate text-2xl font-semibold tracking-[-0.04em] capitalize">
-              {stat.value}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-4">
-        <EmptyState
-          icon={Blocks}
-          title="Start building your product"
-          description="This is your dashboard. Replace this page with the core of your SaaS."
-        />
-      </div>
+      <SafeSpendSimulator isPro={isPro} />
     </PageContent>
   )
 }
